@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: tracepilot-postgres
+    environment:
+      POSTGRES_USER: tracepilot
+      POSTGRES_PASSWORD: tracepilot
+      POSTGRES_DB: tracepilot
+    ports:
+      # Host port 5433 so it does not collide with a locally installed Postgres on 5432.
+      - "5433:5432"
+    volumes:
+      - tracepilot-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tracepilot -d tracepilot"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  tracepilot-pgdata:

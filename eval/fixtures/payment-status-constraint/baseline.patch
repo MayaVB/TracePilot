@@ -1,0 +1,10 @@
+diff --git a/src/main/resources/db/migration/V3__allow_authorized_status.sql b/src/main/resources/db/migration/V3__allow_authorized_status.sql
+new file mode 100644
+index 0000000..b9f77ec
+--- /dev/null
++++ b/src/main/resources/db/migration/V3__allow_authorized_status.sql
+@@ -0,0 +1,4 @@
++ALTER TABLE payments DROP CONSTRAINT chk_payment_status;
++
++ALTER TABLE payments ADD CONSTRAINT chk_payment_status
++    CHECK (status IN ('PENDING', 'AUTHORIZED', 'COMPLETED', 'FAILED'));

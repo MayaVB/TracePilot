@@ -1,0 +1,23 @@
+node_modules/
+dist/
+coverage/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Managed workspaces (cloned GitHub repos) and local investigation runs
+.tracepilot/
+runs/
+
+# Demo Spring app build output
+demo/spring-app/target/
+demo/spring-app/.mvn/wrapper/maven-wrapper.jar
+
+# Editors / OS / personal tool settings
+.idea/
+.vscode/
+.claude/settings.local.json
+*.log
+.DS_Store

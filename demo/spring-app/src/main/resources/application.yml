@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: payments
+  datasource:
+    url: jdbc:h2:mem:payments;DB_CLOSE_DELAY=-1
+    username: sa
+  jpa:
+    open-in-view: false
+    hibernate:
+      # The schema is owned by Flyway migrations; Hibernate only checks that the mapping matches it.
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration

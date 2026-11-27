@@ -1,0 +1,47 @@
+{
+  "verifiedAt": "2026-11-11T06:09:08.634Z",
+  "passed": true,
+  "baseline": {
+    "exitCode": 0,
+    "tests": [
+      {
+        "name": "createsLargePayment",
+        "passed": true
+      },
+      {
+        "name": "createsPaymentAndReadsItBack",
+        "passed": true
+      },
+      {
+        "name": "rejectsInvalidCurrency",
+        "passed": true
+      },
+      {
+        "name": "unknownPaymentReturnsNotFound",
+        "passed": true
+      }
+    ]
+  },
+  "buggy": {
+    "exitCode": 1,
+    "tests": [
+      {
+        "name": "createsLargePayment",
+        "passed": true
+      },
+      {
+        "name": "createsPaymentAndReadsItBack",
+        "passed": false,
+        "type": "jakarta.servlet.ServletException"
+      },
+      {
+        "name": "rejectsInvalidCurrency",
+        "passed": true
+      },
+      {
+        "name": "unknownPaymentReturnsNotFound",
+        "passed": true
+      }
+    ]
+  }
+}

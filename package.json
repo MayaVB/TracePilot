@@ -1,0 +1,39 @@
+{
+  "name": "tracepilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RAG-based code investigation agent: semantic retrieval over a repository + a LangGraph tool-calling agent that produces grounded bug reports.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "index": "tsx src/cli/index-repo.ts",
+    "investigate": "tsx src/cli/investigate.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --project unit",
+    "test:db": "vitest run --project db",
+    "test:spring": "tsx eval/verify-bug.ts",
+    "test:llm": "vitest run --project llm",
+    "eval": "tsx eval/run-eval.ts",
+    "eval:local": "TRACEPILOT_LLM_PROVIDER=ollama TRACEPILOT_EMBEDDING_PROVIDER=ollama tsx eval/run-eval.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0",
+    "@langchain/core": "^1.3.7",
+    "@langchain/langgraph": "^1.7.3",
+    "pg": "^8.23.1",
+    "pgvector": "^0.3.1",
+    "voyageai": "^0.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "payment-status-constraint",
+  "repo": "demo/spring-app",
+  "summary": "Payments up to the auto-authorization limit are created with status AUTHORIZED, but the payments.status CHECK constraint (chk_payment_status) only allows PENDING, COMPLETED and FAILED. The migration that widens the constraint (V3__allow_authorized_status.sql, see baseline.patch) is missing, so the INSERT fails at runtime. Hibernate's ddl-auto=validate does not check CHECK constraints, so the application still starts.",
+  "defect": "Missing Flyway migration: application code (PaymentStatus.AUTHORIZED, assigned in PaymentService.initialStatus) was changed without the matching schema change to chk_payment_status.",
+  "expected_fix": "Add a new migration (e.g. V3) that drops and re-creates chk_payment_status including 'AUTHORIZED'. Editing the already-applied V1 migration is not appropriate for deployed databases (Flyway checksum validation).",
+  "required_locations": [
+    {
+      "id": "check_constraint",
+      "description": "The CHECK constraint that rejects AUTHORIZED",
+      "any_of": [
+        { "file": "src/main/resources/db/migration/V1__create_payments_table.sql", "pattern": "CONSTRAINT chk_payment_status CHECK" }
+      ]
+    },
+    {
+      "id": "authorized_status_written",
+      "description": "Where the application introduces / writes the AUTHORIZED status",
+      "any_of": [
+        { "file": "src/main/java/com/example/payments/payment/PaymentService.java", "pattern": "? PaymentStatus.AUTHORIZED" },
+        { "file": "src/main/java/com/example/payments/payment/PaymentService.java", "pattern": "payment.setStatus(initialStatus" },
+        { "file": "src/main/java/com/example/payments/payment/PaymentStatus.java", "pattern": "AUTHORIZED," }
+      ]
+    }
+  ],
+  "max_evidence_span_lines": 25,
+  "root_cause_terms": {
+    "all_of": [["AUTHORIZED"], ["chk_payment_status", "check constraint", "constraint"]]
+  },
+  "fix_terms": {
+    "any_of": [
+      { "label": "new migration widening the constraint", "all_of": [["AUTHORIZED"], ["migration", "ALTER TABLE", "Flyway"]] },
+      { "label": "stop writing AUTHORIZED", "all_of": [["PENDING"], ["initialStatus", "PaymentService"]] }
+    ]
+  }
+}
